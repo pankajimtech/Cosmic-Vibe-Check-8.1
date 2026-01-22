@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Path 8.1: Clean Sync</title>
+    <style>
+      :root {
+        --gold: #d4af37;
+        --bg: #0b0d17;
+        --glass: rgba(255, 255, 255, 0.12);
+        --cyan: #00d4ff;
+        --green: #4ade80;
+        --purple: #a855f7;
+        --pink: #ff69b4;
+      }
+      body {
+        background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+        color: white;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+      }
+      .card {
+        background: var(--glass);
+        padding: 2.5rem;
+        border-radius: 20px;
+        border: 1px solid var(--gold);
+        backdrop-filter: blur(12px);
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+      }
+      h1 {
+        color: var(--gold);
+        letter-spacing: 2px;
+        font-size: 1.6rem;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        box-sizing: border-box;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid #555;
+        color: white;
+        border-radius: 10px;
+      }
+      button {
+        background: var(--gold);
+        color: #000;
+        border: none;
+        width: 100%;
+        padding: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin: 12px 0;
+      }
+      #result {
+        margin-top: 20px;
+        text-align: left;
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        padding-top: 20px;
+      }
+      .section-title {
+        color: var(--gold);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        display: block;
+        font-weight: bold;
+      }
+      .vibe-box {
+        background: rgba(0, 0, 0, 0.25);
+        padding: 14px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+        border-left: 4px solid var(--gold);
+      }
+      .tag {
+        font-size: 0.8rem;
+        background: var(--gold);
+        color: black;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-weight: bold;
+        float: right;
+      }
+      .countdown-box {
+        background: rgba(0, 212, 255, 0.1);
+        border: 1px solid var(--cyan);
+        color: var(--cyan);
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+      .legacy-meter {
+        background: linear-gradient(90deg, #3b82f6, #a855f7);
+        height: 8px;
+        border-radius: 4px;
+        margin-top: 5px;
+      }
+      .highlight {
+        color: var(--cyan);
+        font-weight: bold;
+      }
+      .pink-text {
+        color: var(--pink);
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Cosmic Path 8.1</h1>
+      <input type="text" id="name" placeholder="Full Name" />
+      <input type="date" id="dob" />
+      <button onclick="getFullReading()">Calculate My Soul</button>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function getFullReading() {
+        const nameInput = document.getElementById("name").value;
+        const dobStr = document.getElementById("dob").value;
+        const resultDiv = document.getElementById("result");
+        if (!nameInput || !dobStr) return;
+
+        const dob = new Date(dobStr);
+        const nameVal = nameInput
+          .split("")
+          .reduce((a, b) => a + b.charCodeAt(0), 0);
+        const seed = (nameVal + dob.getDate() + dob.getMonth()) % 100;
+
+        const moods = [
+          "SHARP",
+          "LUCID",
+          "MAGNETIC",
+          "ZENITH",
+          "FOCUSED",
+          "BOLD",
+          "DYNAMIC",
+        ];
+        const thoughts = [
+          "I'm done playing a character to make others comfortable.",
+          "My success is the only closure I actually need right now.",
+          "I see true intentions and I'm still three steps ahead.",
+          "I'm building a life you won't have access to later.",
+          "I stopped explaining myself to those who don't want to listen.",
+          "My silence is a strategic pause, not a lack of words.",
+        ];
+        const connections = [
+          "Best Friend",
+          "Childhood Bestie",
+          "Lover",
+          "Soulmate",
+          "Teacher",
+          "Mentor",
+        ];
+        const summaries = [
+          "Your patience is about to be rewarded.",
+          "A secret admirer is orbiting your field.",
+          "Bold moves today create an easy tomorrow.",
+        ];
+
+        const mood = moods[seed % moods.length];
+        const thought = thoughts[seed % thoughts.length];
+        const person = connections[seed % connections.length];
+        const summary = summaries[seed % summaries.length];
+
+        resultDiv.innerHTML = `
+            <div style="margin-bottom:15px;"><strong>${nameInput}</strong> <span class="tag">SYNCED</span></div>
+            
+            <div class="countdown-box">
+                <span class="section-title" style="color:var(--cyan)">Frequency Update</span>
+                41m until shift to: <strong>GROUNDED</strong>
+            </div>
+
+            <div class="vibe-box" style="border-left-color: var(--pink);">
+                <span class="section-title" style="color:var(--pink)">Unspoken Words</span>
+                <span class="pink-text">MOOD: ${mood}</span><br>'${thought}'
+            </div>
+
+            <div class="vibe-box" style="border-left-color: var(--cyan);">
+                <span class="section-title" style="color:var(--cyan)">Social Forecast</span>
+                <strong>Thinking of:</strong> <span class="highlight">${person}</span><br>
+                <strong>Interaction:</strong> Collaborating on a <span class="highlight">secret project.</span>
+            </div>
+
+            <div class="vibe-box" style="border-left-color: var(--purple);">
+                <span class="section-title" style="color:var(--purple)">Legacy Meter</span>
+                <strong>Impact: ${seed}%</strong>
+                <div class="legacy-meter" style="width: ${seed}%"></div>
+            </div>
+
+            <div class="vibe-box" style="text-align:center; background:rgba(212,175,55,0.05);">
+                <span class="section-title">Today's Vibe Summary</span>
+                "${summary}"
+            </div>
+        `;
+      }
+    </script>
+  </body>
+</html>
